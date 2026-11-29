@@ -30,7 +30,10 @@ edge-llm-deploy/
 │   ├── bench.ps1           # llama-bench 批量基准（pp/tg + TTFT 推算）
 │   ├── mem.ps1             # 内存峰值/CPU 测量（/proc + dumpsys）
 │   ├── push.ps1            # 推送二进制+模型到手机
-│   └── run.ps1             # 真机冒烟测试（拿 tokens/s）
+│   ├── run.ps1             # 真机冒烟测试（拿 tokens/s）
+│   ├── align.py            # 逐张量精度对齐（cosine / rel RMSE）
+│   ├── plot_align.py       # 逐层相似度曲线
+│   └── mixed-precision.ps1 # 指定层回 Q8_0 的重量化 + PPL 验证
 ├── models/                 # GGUF 权重（git 忽略）
 ├── data/                   # 实验结果
 ├── docs/                   # 笔记
@@ -74,5 +77,8 @@ edge-llm-deploy/
 - [x] 4-W5 完成（2026-11-29）：wikitext-2 PPL = FP16 **17.09** / Q8_0 17.19 / Q4_K_M 17.98 / Q4_0 19.07；速度首选 Q4_0，质量优先 Q4_K_M
 - [x] 4-W6 完成（2026-11-29）：30 题贪心评测，得分 Q8_0 **44** / Q4_K_M 40 / Q4_0 36（满分 60），与 PPL 排序一致（详见 `data/eval/quality-30q.md`）
 - [x] 第 3 周完成：五维量化表（体积 / prefill / decode / 内存 / 质量）已出，见 `data/quant-matrix-0.5b.md`
+- [x] 4-D7/4-D8 完成（2026-11-29）：`scripts/align.py` 逐张量对齐 FP16 基线，三档 cosine / RMSE 落盘 `data/align/*.csv`（权重级实现，与方法说明见 `data/align-report.md`）
+- [x] 4-W7 完成（2026-11-29）：逐层相似度曲线 `data/align/per-layer.png`，误差最大层三档一致指向 **L11**
+- [x] 4-W8 完成（2026-11-29）：L11 回 Q8_0 → PPL 19.07→19.00；L11+L15+L16 → **18.74**（收回 16.5% 退化，30-chunk 复核 15.4%，体积 +5.2%；详见 `data/align-report.md`）
 - [ ] 上下文长度扫描
 - [ ] 换 8GB 旗舰机重测
