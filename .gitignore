@@ -1,0 +1,21 @@
+# 第三方源码：668MB，不进仓库，用 scripts/fetch-llama.ps1 复原
+/llama.cpp/
+
+# 模型权重：1.7GB，不进仓库，用 scripts/download-models.ps1 复原
+/models/*
+!/models/.gitkeep
+*.gguf
+
+# 交叉编译产物（实际位于 llama.cpp/build-android/，已被上面 /llama.cpp/ 覆盖）
+build-android/
+
+# 实验原始输出与日志（结构化结果 csv 保留入库）
+/data/raw/
+/data/*.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
