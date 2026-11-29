@@ -9,7 +9,7 @@
 #  产出:  data/mem-<model>.csv + 控制台汇总
 # ============================================================
 param(
-    [ValidateSet("q4_k_m","q8_0","fp16")]
+    [ValidateSet("q4_k_m","q8_0","fp16","1.5b-q4_k_m","1.5b-q8_0")]
     [string]$Model = "q4_k_m",
     [int]$Gen      = 256,
     [int]$Threads  = 4
@@ -20,9 +20,11 @@ $ErrorActionPreference = "Continue"
 $adb    = "D:\Android\platform-tools\adb.exe"
 $devDir = "/data/local/tmp/llama"
 $map = @{
-    "q4_k_m" = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
-    "q8_0"   = "qwen2.5-0.5b-instruct-q8_0.gguf"
-    "fp16"   = "qwen2.5-0.5b-instruct-fp16.gguf"
+    "q4_k_m"      = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    "q8_0"        = "qwen2.5-0.5b-instruct-q8_0.gguf"
+    "fp16"        = "qwen2.5-0.5b-instruct-fp16.gguf"
+    "1.5b-q4_k_m" = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    "1.5b-q8_0"   = "qwen2.5-1.5b-instruct-q8_0.gguf"
 }
 $mf  = $map[$Model]
 $out = "C:\Users\zhaoxi\Projects\edge-llm-deploy\data\mem-$Model.csv"
@@ -95,7 +97,7 @@ Write-Host "== 结果 ==" -ForegroundColor Cyan
 Write-Host "  设备总内存: $memTotal"
 if ($pss)    { Write-Host ("  PSS (dumpsys):  {0:N1} MB" -f ($pss/1024)) }
 if ($finalHwm) { Write-Host ("  峰值 RSS (VmHWM): {0:N1} MB" -f ($finalHwm/1024)) }
-$cpus = $samples | Where-Object { $_.cpu } | ForEach-Object { $_.cpu }
+$cpus = $samples | Where-Object { $_.cpu -and $_.cpu -ge 0 -and $_.cpu -le 800 } | ForEach-Object { $_.cpu }
 if ($cpus) { Write-Host ("  CPU 占用: 均值 {0:N0}%（{1} 个采样点）" -f (($cpus | Measure-Object -Average).Average), $cpus.Count) }
 
 # 6. 导出 + 日志

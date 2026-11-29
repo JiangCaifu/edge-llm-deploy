@@ -4,7 +4,7 @@
 #         .\scripts\push.ps1 -Model q4_k_m   # 连模型一起推
 # ============================================================
 param(
-    [ValidateSet("none","q4_k_m","q8_0","fp16")]
+    [ValidateSet("none","q4_k_m","q8_0","fp16","1.5b-q4_k_m","1.5b-q8_0")]
     [string]$Model = "none"
 )
 
@@ -47,9 +47,11 @@ $chmodList = ($exes | ForEach-Object { "$devDir/$_" }) -join " "
 # 6. 模型
 if ($Model -ne "none") {
     $map = @{
-        "q4_k_m" = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
-        "q8_0"   = "qwen2.5-0.5b-instruct-q8_0.gguf"
-        "fp16"   = "qwen2.5-0.5b-instruct-fp16.gguf"
+        "q4_k_m"        = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+        "q8_0"          = "qwen2.5-0.5b-instruct-q8_0.gguf"
+        "fp16"          = "qwen2.5-0.5b-instruct-fp16.gguf"
+        "1.5b-q4_k_m"   = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+        "1.5b-q8_0"     = "qwen2.5-1.5b-instruct-q8_0.gguf"
     }
     $f = $map[$Model]
     Write-Host "push model $f (~$( [math]::Round((Get-Item "$modelDir\$f").Length/1MB,0) ) MB) ..." -ForegroundColor Yellow

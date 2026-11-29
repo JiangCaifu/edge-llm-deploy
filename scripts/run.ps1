@@ -13,9 +13,11 @@ param(
 $adb    = "D:\Android\platform-tools\adb.exe"
 $devDir = "/data/local/tmp/llama"
 $map = @{
-    "q4_k_m" = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
-    "q8_0"   = "qwen2.5-0.5b-instruct-q8_0.gguf"
-    "fp16"   = "qwen2.5-0.5b-instruct-fp16.gguf"
+    "q4_k_m"      = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    "q8_0"        = "qwen2.5-0.5b-instruct-q8_0.gguf"
+    "fp16"        = "qwen2.5-0.5b-instruct-fp16.gguf"
+    "1.5b-q4_k_m" = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    "1.5b-q8_0"   = "qwen2.5-1.5b-instruct-q8_0.gguf"
 }
 $mf = $map[$Model]
 

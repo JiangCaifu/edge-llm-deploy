@@ -1,27 +1,34 @@
-﻿# ============================================================
-#  下载 Qwen2.5-0.5B-Instruct GGUF 三个量化档位
-#  来源: hf-mirror.com (HuggingFace 镜像，huggingface.co 被墙时可用)
-#  用法:  .\scripts\download-models.ps1
-#         .\scripts\download-models.ps1 -Files fp16,q4_k_m
 # ============================================================
+#  下载 Qwen2.5 GGUF 量化档位
+#  来源: hf-mirror.com (HuggingFace 镜像，huggingface.co 被墙时可用)
+#  用法:  .\scripts\download-models.ps1                      # 0.5b 全部三档
+#         .\scripts\download-models.ps1 -Size 1.5b -Files q4_k_m,q8_0
+#  ============================================================
 param(
-    [string]$Root  = "C:\Users\zhaoxi\Projects\edge-llm-deploy",
-    [string[]]$Files = @("fp16","q4_k_m","q8_0"),
-    [string]$Base  = "https://hf-mirror.com/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main"
+    [ValidateSet("0.5b","1.5b")]
+    [string]$Size   = "0.5b",
+    # 逗号分隔列表（-File 调用时数组参数不会被拆分，所以用字符串）
+    [string]$Files = "fp16,q4_k_m,q8_0",
+    [string]$Root  = "C:\Users\zhaoxi\Projects\edge-llm-deploy"
 )
 
 $ErrorActionPreference = "Stop"
 $dir = Join-Path $Root "models"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$fileKeys = $Files -split ',' | ForEach-Object { $_.Trim() }
 
-$map = @{
-    "fp16"   = "qwen2.5-0.5b-instruct-fp16.gguf"
-    "q4_k_m" = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
-    "q8_0"   = "qwen2.5-0.5b-instruct-q8_0.gguf"
+$repo = @{
+    "0.5b" = "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+    "1.5b" = "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
 }
+$prefix = @{
+    "0.5b" = "qwen2.5-0.5b-instruct"
+    "1.5b" = "qwen2.5-1.5b-instruct"
+}
+$Base = "https://hf-mirror.com/$($repo[$Size])/resolve/main"
 
-foreach ($k in $Files) {
-    $f   = $map[$k]
+foreach ($k in $fileKeys) {
+    $f   = "$($prefix[$Size])-$k.gguf"
     $dst = Join-Path $dir $f
     if (Test-Path $dst) { Write-Host "已存在，跳过: $f" -ForegroundColor Yellow; continue }
     Write-Host "下载 $f ..." -ForegroundColor Cyan
