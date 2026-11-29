@@ -5,7 +5,7 @@
 #  产出:  data/bench-<model>.csv + 控制台表格
 # ============================================================
 param(
-    [ValidateSet("q4_k_m","q8_0","fp16","1.5b-q4_k_m","1.5b-q8_0")]
+    [ValidateSet("q4_0","q4_k_m","q8_0","fp16","1.5b-q4_k_m","1.5b-q8_0")]
     [string]$Model   = "q4_k_m",
     [int]$Threads    = 4,
     [int]$Ctx        = 2048,
@@ -19,6 +19,7 @@ $ErrorActionPreference = "Stop"
 $adb     = "D:\Android\platform-tools\adb.exe"
 $devDir  = "/data/local/tmp/llama"
 $map = @{
+    "q4_0"        = "qwen2.5-0.5b-instruct-q4_0.gguf"
     "q4_k_m"      = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
     "q8_0"        = "qwen2.5-0.5b-instruct-q8_0.gguf"
     "fp16"        = "qwen2.5-0.5b-instruct-fp16.gguf"

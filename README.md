@@ -70,5 +70,6 @@ edge-llm-deploy/
 - [x] 真机首跑完成（2026-11-29）：Qwen2.5-0.5B Q4_K_M @ Redmi Note 9 4G → **17.74 tokens/s**（详见 `data/smoke-test.md`）
 - [x] 4-D3/4-D4 完成（2026-11-29）：pp≈33 t/s，tg≈17 t/s，TTFT 推算，峰值 RSS 522.5MB，CPU 397%（详见 `data/bench-mem-q4_k_m.md`）
 - [x] 4-W3 完成（2026-11-29）：0.5B vs 1.5B 对比（tg 17.3/6.8/4.9 t/s，峰值 RSS 522/1131/1870MB，decode=内存带宽瓶颈结论，详见 `data/compare-0.5b-vs-1.5b.md`）
-- [ ] 量化矩阵 / 上下文长度扫描
+- [x] 4-D5/4-D6 完成（2026-11-29）：真机量化三档（Q4_0 408.9MB / Q4_K_M 468.6MB / Q8_0 644.4MB，量化 8–11s），tg 19.3 / 17.3 / 15.0 t/s，峰值 RSS 462 / 523 / 698MB；结论 Q4_0 为本机最优档（详见 `data/quant-matrix-0.5b.md`）
+- [ ] 上下文长度扫描 / 4-W5 PPL / 4-W6 三十题评测
 - [ ] 换 8GB 旗舰机重测
